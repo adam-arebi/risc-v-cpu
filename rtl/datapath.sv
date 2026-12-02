@@ -1,31 +1,28 @@
 `default_nettype none //to see if there are wires that don't exist
 module datapath #(parameter WIDTH = 32)(
     input  logic clk, reset,
-    output logic [WIDTH -1:0] PC,        // exposed so you can watch it
+    output logic [WIDTH -1:0] PC, // exposed so you can watch it
     output logic [WIDTH -1:0] instr
 );
     // wires between the boxes
     logic [WIDTH-1:0] PCNext, PCPlus4, PCTarget;
-    logic [WIDTH-1:0] rd1, rd2;     // register values read out of the register file
-    logic [WIDTH-1:0] ImmExt;       // sign-extended immediate from the extend unit
-    logic [WIDTH-1:0] SrcB;         // the ALU's second operand: rd2 or ImmExt
-    logic [WIDTH-1:0] ALUResult;    // what the ALU computed
-    logic Zero;         // ALU zero flag (branches will use this later)
-    logic [WIDTH-1:0] Result;       // what gets written back into the register file
+    logic [WIDTH-1:0] rd1, rd2; // register values read out of the register file
+    logic [WIDTH-1:0] ImmExt; // sign-extended immediate from the extend unit
+    logic [WIDTH-1:0] SrcB; // the ALU's second operand: rd2 or ImmExt
+    logic [WIDTH-1:0] ALUResult; // what the ALU computed
+    logic Zero; // ALU zero flag (branches will use this later)
+    logic [WIDTH-1:0] Result; // what gets written back into the register file
 
-    // control signals. no control unit yet, so they're hardwired to what addi needs.
-    // when the control unit exists, delete these five assigns and connect its outputs instead.
+    // control signals
+
     logic RegWrite;
     riscv_pkg::imm_src_t ImmSrc;
     riscv_pkg::alu_mux_sel ALUSrc;
     riscv_pkg::alu_op_t ALUControl;
     riscv_pkg::wb_sel ResultSrc;
 
-    assign RegWrite = 1'b1; // addi writes a result
-    assign ImmSrc = riscv_pkg::IMM_I; // addi is I-type
-    assign ALUSrc = riscv_pkg::sel_immext; // second operand is the immediate
-    assign ALUControl = riscv_pkg::ALU_ADD; // it's an add
-    assign ResultSrc = riscv_pkg::sel_alu; // write back the ALU's answer
+    controller ctrl (.op(instr[6:0]), .funct3(instr[14:12]), .funct7b5(instr[30]), 
+    .RegWrite(RegWrite), .ImmSrc(ImmSrc), .ALUSrc(ALUSrc), .ResultSrc(ResultSrc), .ALUControl(ALUControl));
 
     //fetch
     //PC register

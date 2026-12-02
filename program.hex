@@ -1,5 +1,29 @@
-// addi test program: one instruction per line, line 0 runs first
-00500093   // addi x1, x0, 5    -> x1 = 5
-00308113   // addi x2, x1, 3    -> x2 = 8   (reads the x1 that line 0 just wrote)
-fff10193   // addi x3, x2, -1   -> x3 = 7   (negative immediate)
-ffc00213   // addi x4, x0, -4   -> x4 = fffffffc (a negative number all the way through)
+// test program: the four addi from before, then every R-type and I-type ALU instruction.
+// one instruction per line; line 0 runs first.
+00500093   // addi x1, x0, 5       -> x1 = 00000005
+00308113   // addi x2, x1, 3       -> x2 = 00000008
+fff10193   // addi x3, x2, -1      -> x3 = 00000007
+ffc00213   // addi x4, x0, -4      -> x4 = fffffffc
+002082b3   // add  x5, x1, x2      -> x5 = 0000000d
+40208333   // sub  x6, x1, x2      -> x6 = fffffffd
+0030f3b3   // and  x7, x1, x3      -> x7 = 00000005
+0020e433   // or   x8, x1, x2      -> x8 = 0000000d
+0030c4b3   // xor  x9, x1, x3      -> x9 = 00000002
+00122533   // slt  x10, x4, x1     -> x10 = 00000001
+001235b3   // sltu x11, x4, x1     -> x11 = 00000000
+00109633   // sll  x12, x1, x1     -> x12 = 000000a0
+001256b3   // srl  x13, x4, x1     -> x13 = 07ffffff
+40125733   // sra  x14, x4, x1     -> x14 = ffffffff
+402107b3   // sub  x15, x2, x2     -> x15 = 00000000
+00309813   // slli x16, x1, 3      -> x16 = 00000028
+01c25893   // srli x17, x4, 28     -> x17 = 0000000f
+40125913   // srai x18, x4, 1      -> x18 = fffffffe
+fff0c993   // xori x19, x1, -1     -> x19 = fffffffa
+00c17a13   // andi x20, x2, 12     -> x20 = 00000008
+0300ea93   // ori  x21, x1, 48     -> x21 = 00000035
+ffd22b13   // slti x22, x4, -3     -> x22 = 00000001
+00103b93   // sltiu x23, x0, 1     -> x23 = 00000001
+0010bc13   // sltiu x24, x1, 1     -> x24 = 00000000
+f9c10c93   // addi x25, x2, -100   -> x25 = ffffffa4
+00208033   // add  x0, x1, x2      -> x0 stays 0 (write is thrown away)
+00000d33   // add  x26, x0, x0     -> x26 = 00000000
