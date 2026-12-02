@@ -1,0 +1,10 @@
+# simulation output
+*.out
+*.vcd
+*.log
+
+# synthesis output
+*.json
+
+# macOS
+.DS_Store
