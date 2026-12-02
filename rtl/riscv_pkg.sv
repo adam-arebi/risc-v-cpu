@@ -1,9 +1,20 @@
-// shared types for the whole CPU.
-// every module that uses one of these imports this package,
-// and this file is always compiled first (the Makefile makes sure of that).
+// shared types and constants for the whole CPU.
 // modules refer to these as riscv_pkg::name instead of importing the package,
 // because yosys can't parse `import` in a module header.
+// this file is always compiled first (the Makefile makes sure of that).
 package riscv_pkg;
+
+    // opcodes: instr[6:0]. these name the instruction families the main decoder looks for.
+    // all of RV32I is here so this list doesn't need to change as more instructions get added.
+    localparam logic [6:0] OP_RTYPE  = 7'b0110011; // add, sub, and, or, xor, sll, srl, sra, slt, sltu
+    localparam logic [6:0] OP_ITYPE  = 7'b0010011; // addi, andi, ori, xori, slli, srli, srai, slti, sltiu
+    localparam logic [6:0] OP_LOAD   = 7'b0000011; // lw, lh, lb, lhu, lbu
+    localparam logic [6:0] OP_STORE  = 7'b0100011; // sw, sh, sb
+    localparam logic [6:0] OP_BRANCH = 7'b1100011; // beq, bne, blt, bge, bltu, bgeu
+    localparam logic [6:0] OP_JAL    = 7'b1101111; // jal
+    localparam logic [6:0] OP_JALR   = 7'b1100111; // jalr
+    localparam logic [6:0] OP_LUI    = 7'b0110111; // lui
+    localparam logic [6:0] OP_AUIPC  = 7'b0010111; // auipc
 
     // ALU operation, chosen by the control unit
     typedef enum logic [3:0] {
